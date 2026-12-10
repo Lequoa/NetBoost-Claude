@@ -5,8 +5,7 @@
     "dotnet-ef": {
       "version": "10.0.16",
       "commands": ["dotnet-ef"],
-      "rollForward": false,
-	  "awaySummaryEnabled": false
+      "rollForward": false
     }
   }
 }

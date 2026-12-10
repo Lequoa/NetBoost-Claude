@@ -6,7 +6,7 @@ A starting point for .NET 10 Web APIs using Clean Architecture and CQRS, with Cl
 
 You need the .NET 10 SDK, Docker (for integration tests) and, on Windows, Git Bash (for the format hook).
 
-1. Copy this folder, including the hidden files, to your new project's location.
+1. Copy this folder, including the hidden files but not `.git`, to your new project's location. If you copied `.git` too, delete it from the copy so the project doesn't inherit the template's history.
 2. From that copy, replace the `YourApp` placeholder and create the projects:
    ```powershell
    powershell -ExecutionPolicy Bypass -File ./setup.ps1 -Name Contoso.Orders
