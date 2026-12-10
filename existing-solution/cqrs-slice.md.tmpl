@@ -1,0 +1,39 @@
+---
+name: cqrs-slice
+description: Scaffolds a new Command or Query with its handler, validation, registration, endpoint, and unit tests, matching the solution's existing features. Use when creating a new feature slice or endpoint.
+argument-hint: "[CommandOrQueryName] [FeatureFolder]"
+---
+
+# Scaffold CQRS Slice
+
+Create a complete feature slice for **$ARGUMENTS**.
+
+## 1. Find a Feature to Copy
+
+Find the most similar existing feature in `{{Application}}`. Read all of it: the request, handler, validator, registration, endpoint or controller action, and tests. Match its interfaces, return types, naming, visibility and folder layout.
+
+If the solution has no comparable feature, stop and ask the user which pattern to follow.
+
+## 2. Create the Slice
+
+Create only the parts that the copied feature has:
+
+1. **Domain:** entities, business rules and repository interfaces, only if the slice needs new ones.
+2. **Application:** the request, its handler and its validator, plus registration if handlers aren't discovered automatically.
+3. **Infrastructure:** implementations of any new interfaces. If the schema changes, tell the user that a migration is needed; do not create it here.
+4. **Endpoint:** a route or action beside the feature's existing ones.
+5. **Unit tests:** the happy path and at least one failure.
+
+## 3. Verification
+
+While iterating, run only the new test class:
+
+```bash
+{{TestOne}}
+```
+
+Then build the solution:
+
+```bash
+{{Build}}
+```

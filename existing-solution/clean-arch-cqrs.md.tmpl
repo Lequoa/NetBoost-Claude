@@ -1,0 +1,13 @@
+---
+paths:
+{{LayerGlobs}}
+---
+
+# Architecture Boundaries
+
+- **Dependencies:** Point inwards. `{{Domain}}` must not reference the other layers, and `{{Application}}` must not reference the infrastructure or web projects. If existing code already breaks this, don't extend it; tell the user.
+- **Commands:** Mutate state, and return an ID or result rather than a domain entity.
+- **Queries:** Read-only, returning DTOs. Must never modify state.
+- **Business rules:** Belong in `{{Domain}}`. Validators check only the shape of the input.
+- **Endpoints and controllers:** Keep them thin: bind the request, call the use case, and map the result to an HTTP response.
+- **Conventions:** Use the dispatching, result and data access patterns already in the solution.

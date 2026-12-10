@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet build *)",
+      "Bash(dotnet test *)",
+      "Bash(dotnet format *)",
+      "PowerShell(dotnet build *)",
+      "PowerShell(dotnet test *)",
+      "PowerShell(dotnet format *)"
+    ],
+    "ask": [
+      "Bash(dotnet ef database update*)",
+      "PowerShell(dotnet ef database update*)"
+    ],
+    "deny": [
+      "Read(**/bin/**)",
+      "Read(**/obj/**)",
+      "Read(**/*.Designer.cs)",
+      "Read(**/*ModelSnapshot.cs)",
+      "Read(**/packages.lock.json)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/secrets.json)",
+      "Read(**/appsettings.Production.json)",
+      "Read(~/AppData/Roaming/Microsoft/UserSecrets/**)",
+      "Read(~/.microsoft/usersecrets/**)",
+      "Edit(**/*.Designer.cs)",
+      "Edit(**/*ModelSnapshot.cs)",
+      "Bash(dotnet ef database drop*)",
+      "Bash(rm -rf*)",
+      "Bash(rm -fr*)",
+      "Bash(rm -r -f*)",
+      "Bash(rm -f -r*)",
+      "PowerShell(dotnet ef database drop*)",
+      "PowerShell(Remove-Item *-Recurse*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/format-cs.sh\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

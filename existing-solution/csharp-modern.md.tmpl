@@ -1,0 +1,14 @@
+---
+paths:
+  - "**/*.cs"
+---
+
+# C# Standards
+
+Apply these to new code. In existing files, match the surrounding style and don't convert code you aren't otherwise changing.
+
+- **Language version:** The solution targets {{Frameworks}}. Only use C# features that the project being edited supports.
+- **Types:** Prefer `record` types for DTOs, Commands, Queries, and Value Objects. Mark classes `sealed` unless designed for inheritance.
+- **Nullability:** Where nullable reference types are enabled, never use the null-forgiving operator (`!`) to silence warnings; handle nulls explicitly.
+- **Async:** Suffix asynchronous methods with `Async` (except test methods), and accept and forward a `CancellationToken`. Never block on async code with `.Result` or `.Wait()`.
+- **Forbidden:** Never add `#region` directives.

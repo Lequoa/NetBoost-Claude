@@ -1,0 +1,12 @@
+---
+paths:
+{{TestGlobs}}
+---
+
+# Testing Rules
+
+- **Libraries:** Use only the test libraries already referenced ({{TestStack}}).
+- **Naming and structure:** Match the other tests in the project. If there are none, use `MethodName_StateUnderTest_ExpectedBehavior` with `// Arrange`, `// Act`, and `// Assert` sections.
+- **Mocking:** Mock interfaces, never concrete classes or `DbContext`.
+- **Coverage:** Cover the happy path and at least one failure. For commands, verify that state changes happen on success and don't happen on failure.
+- **Isolation:** Each test creates its own data and must not depend on test order.
